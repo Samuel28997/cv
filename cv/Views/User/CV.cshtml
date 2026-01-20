@@ -1,0 +1,65 @@
+﻿@model CV
+
+<div class="profile-info">
+    <p><b>Antalet besökare: @ViewData["VisitorCount"]</b></p>
+
+    @if (ViewData["CVPicture"] != null)
+        {
+            <img src="data:image/jpeg;base64,@ViewData["CvPicture"]" alt="Profile Picture" width="200" length="250" />
+        }
+    <h3>CV</h3>
+
+    <ul>
+        <li><strong>Sammanfattning:</strong> @Model.Summary</li>
+        <li><strong>Färdigheter:</strong> @Model.Skills</li>
+        <li><strong>Erfarenhet:</strong> @Model.Experience</li>
+        <li><strong>Utbildning:</strong> @Model.Education</li>
+    </ul>
+    @{
+        var user = ViewData["User"] as User;
+    }
+
+
+    <h3>Projekt</h3>
+    @if(user != null)
+        {
+            if(user.UserProjects.Count()>0)
+            {
+            <ul>
+                @foreach (var userProject in user.UserProjects)
+                {
+                    <li>
+                        <strong>@userProject.Project.Title</strong>
+                        <p>@userProject.Project.Description</p>
+                    </li>
+                }
+            </ul>
+            }
+            else
+            {
+            <p>Inga projekt har tillagts till CV:et</p>
+            }
+            
+        }
+    else
+        {
+        <p>Ingen användarinformation hittades</p>
+        }
+    
+
+    <h3>Kontakt Information</h3>
+
+    @if (user != null)
+        {
+            <ul>
+                <li><strong>Email:</strong> @user.Email</li>
+            </ul>
+        }
+    else
+        {
+            <p>Ingen användarinformation hittades</p>
+        }
+
+    <a asp-action="EditCV" asp-controller="User" class="btn btn-primary">Redigera CV</a>
+ 
+<div>

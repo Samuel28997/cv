@@ -1,0 +1,124 @@
+﻿@model cv.Models.UserProfileViewModel;
+
+<div class="card profile-info">
+    <div class="card-header">
+        <h3>Profilinformation</h3>
+    </div>
+    <br />
+
+    @if (ViewData["ProfilePicture"] != null)
+    {
+        <img src="data:image/jpeg;base64,@ViewData["ProfilePicture"]" class="profile-picture" alt="Profile Picture" />
+    }
+
+    <div class="card-body">
+        <p><strong>Namn:</strong> @Model.User.FirstName @Model.User.LastName</p>
+        <p><strong>Email:</strong> @Model.User.Email</p>
+    </div>
+</div>
+
+<h3>CV</h3>
+
+@if (ViewData["CvPicture"] != null)
+{
+    <img src="data:image/jpeg;base64,@ViewData["CvPicture"]" class="profile-picture" alt="Profile Picture" />
+}
+else
+{
+    <p>Ingen CV Bild tillgänglig.</p>
+}
+    <div class="row">
+        @if (Model.User.CV != null)
+        {
+  
+            <div class="col-md-6">
+                <ul>
+                    <li><strong>Sammanfattning:</strong> @Model.User.CV.Summary</li>
+                    <li><strong>Färdigheter:</strong> @Model.User.CV.Skills</li>
+                    <li><strong>Erfarenhet:</strong> @Model.User.CV.Experience</li>
+                    <li><strong>Utbildning:</strong> @Model.User.CV.Education</li>
+                </ul>
+            </div>
+        }
+        else
+        {
+            <p>Användaren har inte lagt till ett CV ännu.</p>
+        }
+
+        @if (Model.User.UserProjects.Any())
+        {
+                    <div class="col-md-6">
+                        <h3>Projekt</h3>
+                        <ul>
+                            @foreach (var userProject in Model.User.UserProjects)
+                            {
+                                <li>
+                                    <strong>@userProject.Project.Title</strong>
+                                    <p>@userProject.Project.Description</p>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+        }
+        else
+        {
+        <div class="col-md-6">
+            <h3>Projekt</h3>
+            <ul>
+                
+                    <li>
+                    <p>Denna användare har inte gått med i några projekt.</p>
+                    </li>
+                
+            </ul>
+        </div>
+
+            
+        }
+    </div>
+<a asp-action="SearchSimilarUsers" asp-controller="User" asp-route-userId="@Model.User.Id" asp-route-searchTerms="@Model.User.CV?.Skills" class="btn btn-primary">Hitta liknande CVs</a>
+
+<br />
+<br />
+<br />
+<br />
+@if (TempData["MessageSent"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["MessageSent"]
+    </div>
+}
+
+
+@if (TempData["MessageError"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["MessageError"]
+    </div>
+}
+
+
+
+<h3>Skicka Meddelande Till @Model.User.FirstName @Model.User.LastName</h3>
+
+<form asp-controller="Message" asp-action="SendMessage" method="post">
+    <input type="hidden" asp-for="SendMessage.ReceiverId" />
+    <input type="hidden" asp-for="SendMessage.SenderId" />
+
+
+
+    <div class="form-group">
+        <label asp-for="SendMessage.Content">Meddelande</label>
+        <textarea asp-for="SendMessage.Content" class="form-control" ></textarea>
+        <span asp-validation-for="SendMessage.Content" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="SendMessage.SenderName">Ditt namn</label>
+        <input asp-for="SendMessage.SenderName" class="form-control" 
+               readonly="@(Model.SendMessage.IsUserAuthenticated ? "readonly" : null)" />
+        <span asp-validation-for="SendMessage.SenderName" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Skicka meddelande</button>
+</form>

@@ -1,0 +1,105 @@
+﻿@model User
+
+<div class="container mt-4">
+    <div class="row">
+        <!-- Vänster kolumn -->
+        <div class="col-md-4">
+
+            <!-- Profil bild -->
+            @if (ViewData["ProfilePicture"] != null)
+            {
+                <img src="data:image/jpeg;base64,@ViewData["ProfilePicture"]" class="profile-picture img-fluid mb-3" alt="Profile Picture" />
+            }
+            <p><b>Hej @Model.FirstName</b></p>
+
+            <!-- Profilhantering -->
+            <h4>Profilhantering</h4>
+            <div class="mb-3">
+                @if (Model.CVId != null)
+                {
+                    <a asp-action="CV" asp-controller="User" class="btn btn-primary">Gå till CV</a>
+                }
+                else
+                {
+                    <a asp-action="CreateCV" asp-controller="User" class="btn btn-primary">Skapa CV</a>
+                }
+            </div>
+
+            <div class="mb-3">
+                <p><b>Ladda upp Bild:</b></p>
+                <form asp-action="UploadProfilePic" asp-controller="User" method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <input type="file" name="profilePicture" class="form-control" accept="image/*" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary">Ladda Upp Bild</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Höger Kolumn -->
+        <div class="col-md-8">
+
+            <!-- Projekt -->
+            <h4>Projekt</h4>
+            <div class="mb-3">
+                <a asp-action="Create" asp-controller="Project" class="btn btn-primary">Skapa ett projekt</a>
+            </div>
+            <div class="mb-3">
+                <a asp-action="MyProjects" asp-controller="Project" class="btn btn-primary">Visa mina projekt</a>
+            </div>
+
+            <hr />
+
+            <!-- Konto -->
+            <h4>Konto</h4>
+            <div class="mb-3">
+                <a asp-action="EditUser" asp-controller="User" class="btn btn-primary">Redigera profilinformation</a>
+            </div>
+            <div class="mb-3">
+                <a asp-action="ChangePassword" asp-controller="User" class="btn btn-secondary">Ändra lösenord</a>
+            </div>
+
+            <div class="mb-3">
+                <a asp-action="ExportProfile" asp-controller="User" class="btn btn-info">Exportera profil</a>
+            </div>
+
+            @if (!Model.Deactivated)
+            {
+                <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deactivateModal">
+                    Deaktivera konto
+                </button>
+            }
+            else
+            {
+                <div class="alert alert-warning mt-3" role="alert">
+                    Ditt konto är deaktiverat. Du är inte längre synlig på hemsidan.
+                </div>
+            }
+
+            <!-- Modal för deaktivering -->
+            <div class="modal fade" id="deactivateModal" tabindex="-1" role="dialog" aria-labelledby="deactivateModalLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="deactivateModalLabel">Bekräfta deaktivering</h5>
+                            <button type="button" class="close" data-bs-dismiss="modal" aria-label="Stäng">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <p>Är du säker på att du vill deaktivera ditt konto?</p>
+                        </div>
+                        <div class="modal-footer">
+                            <form asp-action="DeactivateAccount" asp-controller="User" method="post">
+                                <button type="submit" class="btn btn-danger">Ja, deaktivera</button>
+                            </form>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Avbryt</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>

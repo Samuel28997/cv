@@ -1,0 +1,20 @@
+﻿@model cv.Models.Project
+
+@{
+    ViewData["Title"] = "Projektinformation";
+}
+
+<h2>@Model.Title</h2>
+<p>@Model.Description</p>
+
+<h3>Medlemmar:</h3>
+<ul>
+    @foreach (var userProject in Model.UserProjects)
+    {
+        <li>@userProject.User.FirstName @userProject.User.LastName</li>
+    }
+</ul>
+
+<a asp-action="List" asp-route-returnUrl="@ViewContext.HttpContext.Request.Query["returnUrl"]" class="btn btn-primary">
+    Tillbaka till lista
+</a>

@@ -1,0 +1,111 @@
+﻿@model List<cv.Models.User>
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+
+        @if (ViewBag.ProjectEmpty == true)
+        {
+            <h3>Det finns inga nya projekt att gå med i</h3>
+            <br />
+            <hr />
+        }
+
+        else
+        {
+            <h3>Senaste tillagda projekt som du kan gå med i</h3>
+
+            Project project = @ViewBag.Project;
+
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Titel</th>
+                        <th>Beskrivning</th>
+                        <th>Medlemmar</th>
+                        <th>Alternativ</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td>@project.Title</td>
+                        <td>@project.Description</td>
+                        <td>
+                            <ul>
+                                @foreach (var userProject in project.UserProjects)
+                                {
+                                    <li>@userProject.User.FirstName @userProject.User.LastName</li>
+                                }
+                            </ul>
+                        </td>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@project.ProjectId" asp-route-returnUrl="@Context.Request.Path" class="btn btn-primary" asp-controller="Project">Visa mer</a>
+                            <br />
+
+                            <form asp-action="JoinProject" asp-route-id="@project.ProjectId" method="post" asp-controller="Project">
+                                <input type="hidden" name="projectID" value="@project.ProjectId" />
+                                <!--
+                                    Denna rad under håller koll på om man är i "Visa alla projekt"
+                                    eller i "Mina projekt" för att veta vart man ska redirectas efter
+                                    man GÅTT MED i ett projekt
+                                -->
+                                <input type="hidden" name="returnUrl" value="@Context.Request.Path" />
+                                <button type="submit" class="btn btn-success">
+                                    Gå med
+                                </button>
+                                <br />
+                            </form>
+                            
+
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+            <br />
+        }
+    
+    
+
+    @if(Model!=null)
+        {
+
+        @if(Model.Count()<1)
+            {
+                <h3>Det finns inga CVs att visa!</h3>
+            }
+
+        else{
+                <h3>Slumpmässigt utvalda CV</h3>
+        <ul class="list-group">
+            @foreach (var user in Model)
+            {
+                <li class="list-group-item">
+                    <strong>@user.FirstName @user.LastName</strong> - @user.Email
+                    <br />
+
+                    @if (user.CV != null)
+                    {
+                        <p><strong>Sammanfattning:</strong> @user.CV.Summary</p>
+                        <p><strong>Färdigheter:</strong> @user.CV.Skills</p>
+                        <p><strong>Erfarenhet:</strong> @user.CV.Experience</p>
+                        <p><strong>Utbildning:</strong> @user.CV.Education</p>
+                    }
+                    else
+                    {
+                        <p>Ingen CV-information tillgänglig.</p>
+                    }
+
+                    <a asp-action="UserProfile" asp-controller="User" asp-route-id="@user.Id" class="btn btn-primary">Visa profil</a>
+                </li>
+            }
+        </ul>
+        }
+        }
+
+    
+   
+</div>

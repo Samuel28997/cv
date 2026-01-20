@@ -1,0 +1,45 @@
+﻿@model LoginViewModel
+
+<div class="text-center">
+
+    @if (ViewBag.AcountCreated==true)
+    {
+        <div class="alert alert-success">
+            @ViewBag.CreatedAccountMessage
+        </div>
+    }
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div asp-validation-summary="All" class="text-danger"></div>
+    }
+
+ 
+    @if (ViewData.ModelState.IsValid && ViewBag.FailedLogin == true)
+    {
+        <div class="alert alert-warning">
+            @ViewBag.Message
+        </div>
+    }
+
+    <form asp-action="LoginAction" asp-controller="User">
+
+
+        <label for="email">Email:</label><br>
+        <input type="text" id="email" asp-for="Email"><br>
+
+        <label for="password">Password:</label><br>
+        <input type="password" id="password" asp-for="Password"><br>
+
+        <label for="checkbox">Remember me:</label>
+        <input type="checkbox" id="checkbox" asp-for="RememberMe"><br>
+
+        <button type="submit" class="btn btn-primary">Logga in</button>
+
+    </form>
+    <br> 
+    <label Har du inget konto?</label>
+    <a asp-action="Register" asp-controller="User">Registrera dig</a><br>
+
+    
+</div>

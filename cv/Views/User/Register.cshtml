@@ -1,0 +1,53 @@
+﻿@model RegisterViewModel
+
+
+<div class="text-center">
+
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+    }
+
+    @if (ViewData.ModelState.IsValid && ViewBag.EmailExists == true)
+    {
+        <div class="alert alert-warning">
+            @ViewBag.EmailMessage
+        </div>
+    }
+
+    @if (ViewData.ModelState.IsValid && ViewBag.RegisterFailed == true)
+    {
+        <div class="alert alert-warning">
+            @ViewBag.Message
+        </div>
+    }
+    <form asp-action="Add" asp-controller="User">
+
+        <label for="fname">Förnamn:</label><br />
+        <input asp-for="FirstName" id="fname" /><br />
+
+        <label for="lname">Efternamn:</label><br />
+        <input asp-for="LastName" id="lname" /><br />
+
+        <label for="Address">Adress:</label><br />
+        <input asp-for="Address" id="Address" /><br />
+
+        <label for="email">Email:</label><br />
+        <input type="text" asp-for="Email" id="email" /><br />
+
+        <label for="Password">Lösenord:</label><br />
+        <input asp-for="Password" id="Password" type="password"/><br />
+
+        <label for="repeatedPassword">Repetera Lösenord:</label><br />
+        <input asp-for="RepeatedPassword" id="repeatedPassword" type="password" /><br />
+
+
+        <button type="submit" class="btn btn-primary">Register</button>
+    </form>
+
+    <br />
+
+
+</div>

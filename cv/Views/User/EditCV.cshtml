@@ -1,0 +1,34 @@
+﻿@model EditCvViewModel
+
+<div class="text-center">
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div asp-validation-summary="All" class="text-danger"></div>
+    }
+
+    <form asp-action="UpdateCV" asp-controller="User" asp-route-id="@Model.CVId" method="post" enctype="multipart/form-data">
+
+        <input type="hidden" asp-for="CVId" />
+
+        <label for="skills">Kompetenser:</label><br />
+        <textarea asp-for="Skills" id="skills" rows="4" cols="50" ></textarea><br />
+
+        <label for="education">Utbildning:</label><br />
+        <textarea asp-for="Education" id="education" rows="4" cols="50" ></textarea><br />
+
+        <label for="experience">Erfarenhet:</label><br />
+        <textarea asp-for="Experience" id="experience" rows="4" cols="50" ></textarea><br />
+
+        <label for="summary">Sammanfattning:</label><br />
+        <textarea asp-for="Summary" id="summary" rows="4" cols="50"></textarea><br /><br />
+
+        <label for="cvpicture">Ladda upp en ny CV bild (valfri):</label><br />
+        <input type="file" name="cvPicture" accept="image/*" asp-for="CVPicture" id="cvpicture"/><br /><br />
+
+        <button type="submit" class="btn btn-primary">Spara</button>
+    </form>
+
+    <br />
+
+</div>

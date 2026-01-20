@@ -1,0 +1,28 @@
+﻿@model EditUserViewModel
+
+<div class="text-center">
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div asp-validation-summary="All" class="text-danger"></div>
+    }
+
+    <form asp-action="SaveUser" asp-controller="User" method="post">
+
+        <label for="fname">Förnamn</label><br>
+        <input asp-for="FirstName" id="fname"/><br />
+
+        <label for="lname">Efternamn</label><br>
+        <input asp-for="LastName" id="lname"/><br />
+
+        <label for="adress">Adress</label><br>
+        <input asp-for="Address" id="adress" /><br />
+
+        <label for="privatcheckbox">Gör profil privat</label>
+        <input type="checkbox" id="privatcheckbox" asp-for="IsPrivate"><br>
+
+        <button class="btn btn-primary "type="submit">Save</button>
+    </form>
+
+
+</div>

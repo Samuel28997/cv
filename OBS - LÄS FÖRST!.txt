@@ -1,0 +1,8 @@
+Du måste skapa en migration och uppdata database innan du går vidare.
+
+Skriv följande i Package Manager Console i Visual Studio för att migrera:
+- add-migration migrationsNamn
+
+Uppdatera database genom att skriva in följande i PMC i Visual Studio:
+
+- Update-Database

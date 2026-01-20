@@ -1,0 +1,102 @@
+﻿@model IEnumerable<cv.Models.Project>
+
+@{
+    ViewData["Title"] = "Projektlista";
+    var userId = ViewBag.UserId as int?;
+    var editable = ViewBag.Editable ?? false;
+
+    var successMessage = TempData["Success"];
+    var errorMessage = TempData["Error"];
+}
+
+@if (successMessage != null)
+{
+    <div class="alert alert-success">
+        @successMessage
+    </div>
+}
+
+@if (errorMessage != null)
+{
+    <div class="alert alert-danger">
+        @errorMessage
+    </div>
+}
+
+<h2>Projekt</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Titel</th>
+            <th>Beskrivning</th>
+            <th>Medlemmar</th>
+            <th>Alternativ</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var project in Model)
+        {
+            <tr>
+                <td>@project.Title</td>
+                <td>@project.Description</td>
+                <td>
+                    <ul>
+                        @foreach (var userProject in project.UserProjects)
+                        {
+                            <li>@userProject.User.FirstName @userProject.User.LastName</li>
+                        }
+                    </ul>
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@project.ProjectId" asp-route-returnUrl="@Context.Request.Path" class="btn btn-primary">Visa mer</a>
+                    <br />
+
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        @if (ViewBag.UserId != null && project.CreatorId == ViewBag.UserId)
+                        {
+                            <a asp-action="Edit" asp-route-id="@project.ProjectId" asp-route-returnUrl="@Context.Request.Path" class="btn btn-warning">Redigera</a>
+
+                            <br />
+                        }
+
+                        @if (!project.UserProjects.Any(up => up.UserId == ViewBag.UserId))
+                        {
+                            <form asp-action="JoinProject" asp-route-id="@project.ProjectId" method="post">
+                                <input type="hidden" name="projectID" value="@project.ProjectId" />
+                                <!--
+                                    Denna rad under håller koll på om man är i "Visa alla projekt"
+                                    eller i "Mina projekt" för att veta vart man ska redirectas efter
+                                    man GÅTT MED i ett projekt
+                                -->
+                                <input type="hidden" name="returnUrl" value="@Context.Request.Path" />
+                                <button type="submit" class="btn btn-success">
+                                    Gå med
+                                </button>
+                                <br />
+                            </form>
+                        }
+
+                        @if (project.UserProjects.Any(up => up.UserId == ViewBag.UserId) && project.CreatorId != ViewBag.UserId)
+                        {
+                            <form asp-action="LeaveProject" asp-route-id="@project.ProjectId" method="post">
+                                <input type="hidden" name="projectID" value="@project.ProjectId" />
+                                <!-- 
+                                    Denna rad under håller koll på om man är i "Visa alla projekt"
+                                    eller i "Mina projekt" för att veta vart man ska redirectas efter
+                                    man LÄMNAT ett projekt
+                                -->
+                                <input type="hidden" name="returnUrl" value="@Context.Request.Path" /> 
+                                <button type="submit" class="btn btn-danger">
+                                    Gå ur
+                                </button>
+                                <br />
+                            </form>
+                        }
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

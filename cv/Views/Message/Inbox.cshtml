@@ -1,0 +1,88 @@
+﻿@model cv.Models.InboxViewModel;
+
+<div class="container mt-4">
+    <div class="row">
+
+        <!-- Meddelanden -->
+        <div class="col-md-4">
+            <h4>Dina Meddelanden</h4>
+            <ul class="list-group">
+                @if (Model != null) 
+                { 
+                
+                    @foreach (var message in Model.Messages)
+                    {
+                        if (!message.Deleted)
+                        {
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <a asp-action="Inbox" asp-route-messageId="@message.MessageId">
+                                <strong>@(message.SenderName ?? message.Sender.FirstName + " " + message.Sender.LastName)</strong>
+                            </a> 
+                            <span class="badge bg-@(message.IsRead ? "secondary" : "primary")">
+                                @(message.IsRead ? "Läst" : "Oläst")
+                            </span>
+                    
+                        </li>
+                        }
+                    }
+                }
+            </ul>
+        </div>
+
+        <!-- Vald Meddelande -->
+        <div class="col-md-8">
+            @if (Model.SelectedMessage != null && !Model.SelectedMessage.Deleted)
+            {
+                <h4>Meddelande från @(Model.SelectedMessage.SenderName ?? Model.SelectedMessage.Sender.FirstName + " " + Model.SelectedMessage.Sender.LastName)</h4>
+                <p><strong>Innehåll:</strong></p>
+                <p>@Model.SelectedMessage.Content</p>
+                <br></br>
+                <form method="post" asp-action="ToggleIsRead" asp-controller="Message" asp-route-messageId="@Model.SelectedMessage.MessageId" class="d-inline">
+                    <button type="submit" class="btn btn-sm @(Model.SelectedMessage.IsRead ? "btn-secondary" : "btn-primary")">
+                        @(Model.SelectedMessage.IsRead ? "Markera som oläst" : "Markera som läst")
+                    </button>
+
+                    @if(Model.SelectedMessage.IsRead)
+                    {
+                        <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-messageid="@Model.SelectedMessage.MessageId">
+                            Ta Bort Meddelande
+                        </button>
+                    }
+                </form>
+            }
+
+            else
+            {
+                <p>Välj ett meddelande från listan för att visa detaljer.</p>
+            }
+        </div>
+    </div>
+
+    <!-- Modal för bekräftelse -->
+    <div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="confirmDeleteModalLabel">Bekräfta borttagning</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    Är du säker på att du vill ta bort detta meddelande? Åtgärden går inte att ångra.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Avbryt</button>
+
+                    <!-- Form radering av meddelande -->
+                    <form method="post" asp-action="DeleteMessage" asp-controller="Message" class="d-inline" id="deleteMessageForm">
+                        
+
+                        <input type="hidden" id="messageId" name="messageId" />
+                        <button type="submit" class="btn btn-danger">
+                            Ta Bort
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

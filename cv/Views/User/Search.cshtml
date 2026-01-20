@@ -1,0 +1,47 @@
+﻿@model IEnumerable<cv.Models.User>
+
+@{
+    ViewData["Title"] = "Sök användare";
+}
+
+@if (ViewBag.SearchTermEmpty==true)
+{
+    <div asp-validation-summary="All" class="text-danger"></div>
+}
+
+<div>
+<h2>Sök användare</h2>
+
+<form method="get" asp-controller="User" asp-action="SearchAction" class="left-form">
+        <input type="text" name="SearchString" class="form-control" placeholder="Ange namn (oblogatorisk) och kompetens (valfri)" />
+    <button type="submit" class="btn btn-primary">Sök</button>
+</form>
+
+
+@if(ViewBag.Search==true){
+<h3>Resultat</h3>
+<ul class="list-group">
+    @foreach (var user in Model)
+    {
+        <li class="list-group-item">
+            <strong>@user.FirstName @user.LastName</strong> - @user.Email
+            <br />
+
+            @if (user.CV != null)
+            {
+                <p><strong>Sammanfattning:</strong> @user.CV.Summary</p>
+                <p><strong>Färdigheter:</strong> @user.CV.Skills</p>
+                <p><strong>Erfarenhet:</strong> @user.CV.Experience</p>
+                <p><strong>Utbildning:</strong> @user.CV.Education</p>
+            }
+            else
+            {
+                <p>Ingen CV-information tillgänglig.</p>
+            }
+
+            <a asp-action="UserProfile" asp-controller="User" asp-route-id="@user.Id" class="btn btn-primary">Visa profil</a>
+        </li>
+    }
+</ul>
+}
+</div>
